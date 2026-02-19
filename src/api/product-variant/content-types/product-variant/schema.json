@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_variants",
+  "info": {
+    "singularName": "product-variant",
+    "pluralName": "product-variants",
+    "displayName": "ProductVariant"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "variants",
+      "required": true
+    },
+    "colorName": {
+      "type": "string"
+    },
+    "colorHex": {
+      "type": "string"
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": ["PP", "P", "M", "G", "GG", "T36", "T38", "T40", "T42", "T44", "U"]
+    },
+    "stock": {
+      "type": "integer",
+      "default": 0,
+      "required": true
+    },
+    "skuVariant": {
+      "type": "string",
+      "unique": true
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

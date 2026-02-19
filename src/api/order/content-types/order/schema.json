@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "orderNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "customerName": {
+      "type": "string"
+    },
+    "customerEmail": {
+      "type": "email"
+    },
+    "customerCpf": {
+      "type": "string"
+    },
+    "customerPhone": {
+      "type": "string"
+    },
+    "shippingAddress": {
+      "type": "json"
+    },
+    "subtotalCents": {
+      "type": "integer",
+      "required": true
+    },
+    "discountCents": {
+      "type": "integer",
+      "default": 0
+    },
+    "freightCents": {
+      "type": "integer",
+      "default": 0
+    },
+    "totalCents": {
+      "type": "integer",
+      "required": true
+    },
+    "paymentMethod": {
+      "type": "enumeration",
+      "enum": ["card", "pix"],
+      "required": true
+    },
+    "paymentStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "processing", "paid", "failed", "canceled", "refunded"],
+      "default": "pending",
+      "required": true
+    },
+    "stripePaymentIntentId": {
+      "type": "string",
+      "unique": true
+    },
+    "notes": {
+      "type": "text"
+    },
+    "orderItems": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::order-item.order-item",
+      "mappedBy": "order"
+    },
+    "paymentTransactions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment-transaction.payment-transaction",
+      "mappedBy": "order"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payment_transactions",
+  "info": {
+    "singularName": "payment-transaction",
+    "pluralName": "payment-transactions",
+    "displayName": "PaymentTransaction"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "paymentTransactions",
+      "required": true
+    },
+    "provider": {
+      "type": "string",
+      "default": "stripe"
+    },
+    "paymentMethod": {
+      "type": "enumeration",
+      "enum": ["card", "pix"],
+      "required": true
+    },
+    "stripePaymentIntentId": {
+      "type": "string",
+      "required": true
+    },
+    "stripeEventId": {
+      "type": "string",
+      "unique": true
+    },
+    "amountCents": {
+      "type": "integer",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "processing", "paid", "failed", "canceled", "refunded"],
+      "default": "pending"
+    },
+    "statusHistory": {
+      "type": "json"
+    },
+    "rawResponse": {
+      "type": "json"
+    }
+  }
+}

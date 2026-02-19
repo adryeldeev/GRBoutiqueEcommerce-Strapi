@@ -1,0 +1,33 @@
+{
+  "kind": "singleType",
+  "collectionName": "store_settings",
+  "info": {
+    "singularName": "store-setting",
+    "pluralName": "store-settings",
+    "displayName": "StoreSettings"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "storeName": {
+      "type": "string"
+    },
+    "whatsappNumber": {
+      "type": "string"
+    },
+    "freeShippingMinCents": {
+      "type": "integer",
+      "default": 0
+    },
+    "defaultSeoTitle": {
+      "type": "string"
+    },
+    "defaultSeoDescription": {
+      "type": "text"
+    },
+    "socialLinks": {
+      "type": "json"
+    }
+  }
+}

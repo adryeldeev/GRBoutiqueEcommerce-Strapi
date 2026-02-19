@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stripe_webhook_events",
+  "info": {
+    "singularName": "stripe-webhook-event",
+    "pluralName": "stripe-webhook-events",
+    "displayName": "StripeWebhookEvent"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "eventId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "eventType": {
+      "type": "string",
+      "required": true
+    },
+    "processedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "payload": {
+      "type": "json"
+    }
+  }
+}
